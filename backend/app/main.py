@@ -3,16 +3,16 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import auth, organizations, repositories, ai
 from app.core.config import get_settings
-from app.core.database import Base, engine
 
-import app.models  # noqa: F401
+import app.models  # noqa: F401 — ensure all models are registered with SQLAlchemy
 
 
 settings = get_settings()
 
 app = FastAPI(
-    title="CodeMesh P0 API",
-    version="0.1.0",
+    title="CodeMesh AI API",
+    version="0.2.0",
+    description="AI-powered developer onboarding platform — connects to GitHub, analyzes code, visualizes dependencies and answers questions about your codebase.",
 )
 
 
@@ -32,11 +32,7 @@ app.include_router(repositories.router, prefix="/api")
 app.include_router(ai.router, prefix="/api")
 
 
-@app.on_event("startup")
-def create_tables() -> None:
-    Base.metadata.create_all(bind=engine)
-
-
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+

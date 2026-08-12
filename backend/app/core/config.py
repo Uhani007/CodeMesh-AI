@@ -11,8 +11,8 @@ class Settings(BaseSettings):
     # AI code summarization (optional). If ai_api_key is empty a local
     # heuristic provider is used so the feature works without any secret.
     ai_api_key: str = ""
-    ai_model: str = "gpt-4o-mini"
-    ai_base_url: str = "https://api.openai.com/v1"
+    ai_model: str = "qwen2.5-coder:7b"
+    ai_base_url: str = "http://127.0.0.1:11434/api/chat"
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 

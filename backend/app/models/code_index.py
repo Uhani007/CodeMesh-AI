@@ -6,7 +6,7 @@ repository (which is scoped to an organization) for multi-tenancy.
 """
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
@@ -14,6 +14,10 @@ from app.core.database import Base
 
 class RepositoryFile(Base):
     __tablename__ = "repository_files"
+    __table_args__ = (
+        # Prevent duplicate file rows when analysis is re-run.
+        UniqueConstraint("repository_id", "path", name="uq_repo_file_path"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     repository_id: Mapped[int] = mapped_column(
@@ -74,6 +78,18 @@ class RepositoryClass(Base):
 
 class CodeRelationship(Base):
     __tablename__ = "code_relationships"
+    __table_args__ = (
+        # Prevent duplicate edges when analysis is re-run.
+        UniqueConstraint(
+            "repository_id",
+            "source_type",
+            "source_id",
+            "target_type",
+            "target_id",
+            "relationship_type",
+            name="uq_code_relationship",
+        ),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     repository_id: Mapped[int] = mapped_column(
@@ -86,3 +102,4 @@ class CodeRelationship(Base):
     # Human-readable label for the target (e.g. an unresolved import module).
     target_label: Mapped[str | None] = mapped_column(String(512), nullable=True)
     relationship_type: Mapped[str] = mapped_column(String(64), nullable=False)
+
