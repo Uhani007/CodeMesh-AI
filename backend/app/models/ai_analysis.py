@@ -1,7 +1,7 @@
 """P1 AI/analysis result models: summaries and security findings."""
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
@@ -9,6 +9,10 @@ from app.core.database import Base
 
 class FileSummary(Base):
     __tablename__ = "file_summaries"
+    __table_args__ = (
+        # One summary per file — enforce at DB level, not just ORM.
+        UniqueConstraint("file_id", name="uq_file_summary"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     repository_id: Mapped[int] = mapped_column(
@@ -55,3 +59,4 @@ class SecurityFinding(Base):
     rule: Mapped[str] = mapped_column(String(128), nullable=False)
     explanation: Mapped[str] = mapped_column(Text, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+
