@@ -1,3 +1,8 @@
+Haan. Maine tumhari GitHub repository check ki: abhi repository mein **P0 foundation** documented hai, including FastAPI, PostgreSQL/SQLAlchemy, JWT auth, organizations/members/roles, and repository/analysis-job models. ([GitHub][1])
+
+Tum GitHub mein **`README.md`** ke liye ye content use karo. Maine jaan-bujhkar un features ko "completed" nahi likha jo repository README ke mutabiq abhi deferred hain. ([GitHub][1])
+
+````markdown
 # CodeMesh AI
 
 ## AI-Powered Repository Knowledge & Security Intelligence Platform
@@ -185,3 +190,230 @@ CodeMesh/
 ├── .env.example
 ├── .gitignore
 └── README.md
+````
+
+---
+
+## Running Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Uhani007/CodeMesh-AI.git
+cd CodeMesh-AI
+```
+
+### 2. Configure environment variables
+
+```bash
+cp .env.example .env
+```
+
+Add the required environment variables to `.env`.
+
+Never commit `.env` or real secrets to GitHub.
+
+### 3. Start PostgreSQL
+
+```bash
+docker compose up -d
+```
+
+### 4. Setup backend
+
+```bash
+cd backend
+
+python -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### 5. Start FastAPI
+
+```bash
+uvicorn app.main:app --reload
+```
+
+API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+### 6. Run tests
+
+```bash
+cd backend
+pytest
+```
+
+---
+
+## Authentication Flow
+
+### Signup
+
+```http
+POST /api/auth/signup
+```
+
+Example:
+
+```json
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+```
+
+### Login
+
+```http
+POST /api/auth/login
+```
+
+The API returns a JWT access token.
+
+Use it for protected requests:
+
+```http
+Authorization: Bearer <access_token>
+```
+
+---
+
+## Organization Management
+
+Current organization functionality includes:
+
+* Create organization
+* List organizations
+* View organization
+* Update organization
+* List members
+* Add members
+* Change member roles
+* Remove members
+
+The organization creator becomes the OWNER.
+
+---
+
+## Multi-Tenant Security
+
+Every organization-scoped request is checked against the authenticated user's membership.
+
+A user from Organization A cannot access:
+
+* Organization B
+* Organization B repositories
+* Organization B files
+* Organization B analysis data
+
+This isolation is enforced at the backend/API level.
+
+---
+
+## Roadmap
+
+### P0 — Foundation
+
+* [x] Authentication
+* [x] Organizations
+* [x] Team members
+* [x] Roles
+* [x] Multi-tenancy
+* [x] PostgreSQL
+* [x] SQLAlchemy
+* [x] Repository foundation
+* [x] Analysis job foundation
+
+### P1 — Repository Intelligence
+
+Planned:
+
+* [ ] GitHub OAuth
+* [ ] GitHub repository import
+* [ ] Repository file indexing
+* [ ] Python AST analysis
+* [ ] Functions and classes extraction
+* [ ] Import relationships
+* [ ] Knowledge Base
+* [ ] Interactive code graph
+* [ ] File summaries
+* [ ] Repository overview
+* [ ] Security findings
+* [ ] AI-powered code understanding
+
+### P2 — Repository AI Assistant
+
+Planned:
+
+* [ ] RAG pipeline
+* [ ] Vector search
+* [ ] Repository AI chat
+* [ ] Codebase Q&A
+* [ ] Dependency impact analysis
+* [ ] Architecture explanations
+* [ ] AI-assisted debugging
+
+### Future
+
+* [ ] Advanced security intelligence
+* [ ] Usage limits
+* [ ] Billing
+* [ ] Production deployment
+* [ ] Monitoring
+* [ ] Audit logs
+* [ ] Advanced team management
+
+---
+
+## Security Principles
+
+CodeMesh follows basic security principles:
+
+* Password hashing
+* JWT authentication
+* Protected API routes
+* Role-based authorization
+* Organization-level isolation
+* Environment-based secrets
+* No secrets committed to Git
+* Input validation
+* Backend authorization checks
+
+---
+
+## Vision
+
+CodeMesh aims to make unfamiliar repositories easier to understand.
+
+Instead of a new developer spending hours manually navigating thousands of files, CodeMesh will provide:
+
+```text
+Repository
+    ↓
+Knowledge Base
+    ↓
+Visual Code Graph
+    ↓
+File & Function Understanding
+    ↓
+Security Intelligence
+    ↓
+AI Repository Assistant
+```
+
+The goal is to turn a complex codebase into an understandable, searchable, and actionable engineering knowledge system.
+
+---
+
+## License
+
+This project is currently under development.
+
+
+[1]: https://github.com/Uhani007/CodeMesh-AI "GitHub - Uhani007/CodeMesh-AI: AI Repository Knowledge & Security Intelligence Platform · GitHub"
