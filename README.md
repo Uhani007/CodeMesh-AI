@@ -1,8 +1,3 @@
-Haan. Maine tumhari GitHub repository check ki: abhi repository mein **P0 foundation** documented hai, including FastAPI, PostgreSQL/SQLAlchemy, JWT auth, organizations/members/roles, and repository/analysis-job models. ([GitHub][1])
-
-Tum GitHub mein **`README.md`** ke liye ye content use karo. Maine jaan-bujhkar un features ko "completed" nahi likha jo repository README ke mutabiq abhi deferred hain. ([GitHub][1])
-
-````markdown
 # CodeMesh AI
 
 ## AI-Powered Repository Knowledge & Security Intelligence Platform
