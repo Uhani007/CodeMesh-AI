@@ -2,7 +2,7 @@
 
 ## AI-Powered Repository Knowledge & Security Intelligence Platform
 
-CodeMesh is a multi-tenant SaaS platform designed to help development teams understand, explore, and secure large codebases.
+CodeMesh is a multi-tenant platform designed to help development teams understand, explore, and secure large codebases.
 
 The platform connects software repositories to an intelligent knowledge layer that can analyze files, code entities, dependencies, relationships, and security information.
 
